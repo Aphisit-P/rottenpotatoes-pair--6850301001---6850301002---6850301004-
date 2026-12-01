@@ -6,6 +6,6 @@ import org.junit.platform.suite.api.Suite;
 
 @Suite
 @IncludeEngines("cucumber")
-@SelectClasspathResource("features/movie_filter.feature")
+@SelectClasspathResource("features")
 public class RunCucumberTest {
 }

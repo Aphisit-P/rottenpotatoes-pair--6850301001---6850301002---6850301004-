@@ -44,4 +44,19 @@ public class MovieSteps {
   public void shouldSeeNoMovies() {
     assertThat(shown).isEmpty();
   }
+
+  @When("I sort movies newest first")
+  public void sortMoviesNewestFirst() {
+    throw new io.cucumber.java.PendingException("TODO 8.1: sort newest first");
+  }
+
+  @Then("I should see {string} first")
+  public void shouldSeeFirst(String title) {
+    throw new io.cucumber.java.PendingException("TODO 8.2: assert first title");
+  }
+
+  @Then("I should see {string} second")
+  public void shouldSeeSecond(String title) {
+    throw new io.cucumber.java.PendingException("TODO 8.3: assert second title");
+  }
 }
