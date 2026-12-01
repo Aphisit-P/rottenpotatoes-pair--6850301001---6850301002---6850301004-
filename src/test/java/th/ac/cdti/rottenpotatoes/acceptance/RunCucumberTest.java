@@ -1,13 +1,12 @@
 package th.ac.cdti.rottenpotatoes.acceptance;
 
 import org.junit.platform.suite.api.IncludeEngines;
-import org.junit.platform.suite.api.SelectClasspathResource;
+import org.junit.platform.suite.api.SelectPackages;
 import org.junit.platform.suite.api.Suite;
 
-/** Runs all acceptance features in the classpath resources folder. */
+/** Runs every feature under src/test/resources/features through Cucumber. */
 @Suite
 @IncludeEngines("cucumber")
-@SelectClasspathResource("features/movie_filter.feature")
-@SelectClasspathResource("features/movie_sort.feature")
+@SelectPackages("features")
 public class RunCucumberTest {
 }

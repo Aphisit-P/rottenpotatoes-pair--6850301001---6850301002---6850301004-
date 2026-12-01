@@ -1,4 +1,6 @@
 # Intent: Filter movies by rating
+Author: Aphisit-P and team members, for the customer proxy
+(a parent of an 8-year-old). Status: draft.
 
 ## Problem
 

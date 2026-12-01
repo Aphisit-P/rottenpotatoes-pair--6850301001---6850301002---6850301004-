@@ -2,7 +2,7 @@
 
 Tool: Claude Haiku 5.5
 Date: 2026-11-24
-Status: Copied from the Lab L3 kit and reviewed locally
+Prompt: docs/ai/l3-prompt.txt
 
 ## Functional scope
 
