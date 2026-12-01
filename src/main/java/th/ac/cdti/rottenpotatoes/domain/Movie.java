@@ -1,11 +1,14 @@
 package th.ac.cdti.rottenpotatoes.domain;
+
 import java.time.LocalDate;
 import java.util.Objects;
 
+/** A movie record containing the title, rating, description and release date. */
 public record Movie(String title, Rating rating,
     String description, LocalDate releaseDate)
     implements Comparable<Movie> {
-  public Movie {                          // compact constructor
+  /** Validates and normalizes a movie record. */
+  public Movie {
     Objects.requireNonNull(title, "title");
     Objects.requireNonNull(rating, "rating");
     Objects.requireNonNull(releaseDate, "releaseDate");
@@ -18,6 +21,7 @@ public record Movie(String title, Rating rating,
     title = title.strip();
     description = description == null ? "" : description;
   }
+
   @Override
   public int compareTo(Movie other) {
     return title.compareToIgnoreCase(other.title);

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="480" viewBox="0 0 720 480">
+  <rect width="720" height="480" fill="#fffdf7"/>
+  <text x="40" y="55" font-size="28" font-weight="bold" fill="#333">Rotten Potatoes</text>
+  <rect x="40" y="82" width="640" height="70" rx="8" fill="#f2efe6" stroke="#333"/>
+  <text x="60" y="124" font-size="20" fill="#333">Filter rating:</text>
+  <rect x="210" y="103" width="150" height="36" rx="4" fill="#fff" stroke="#333"/>
+  <text x="230" y="127" font-size="18" fill="#333">PG-13</text>
+  <text x="330" y="127" font-size="18" fill="#333">⌄</text>
+  <rect x="390" y="103" width="120" height="36" rx="4" fill="#ffca28" stroke="#333"/>
+  <text x="422" y="128" font-size="18" font-weight="bold" fill="#333">Apply</text>
+  <text x="40" y="190" font-size="20" font-weight="bold" fill="#333">Movies</text>
+  <rect x="40" y="210" width="640" height="80" rx="8" fill="#fff" stroke="#333"/>
+  <text x="60" y="245" font-size="18" fill="#333">Men In Black</text>
+  <text x="60" y="272" font-size="16" fill="#555">PG-13 | 1997</text>
+  <rect x="40" y="305" width="640" height="80" rx="8" fill="#fff" stroke="#333"/>
+  <text x="60" y="340" font-size="18" fill="#333">Alien</text>
+  <text x="60" y="367" font-size="16" fill="#555">R | 1979</text>
+  <path d="M 210 140 C 210 165, 440 155, 450 139" fill="none" stroke="#e53935" stroke-width="3"/>
+  <text x="445" y="166" font-size="14" fill="#e53935">tap dropdown</text>
+</svg>
