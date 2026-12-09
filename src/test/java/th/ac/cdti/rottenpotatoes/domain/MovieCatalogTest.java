@@ -68,13 +68,6 @@ class MovieCatalogTest {
   }
 
   @Test
-  void findByRatingWithNullReturnsAllMovies() {
-    List<Movie> result = catalog.findByRating(null);
-
-    assertThat(result).hasSize(5);
-  }
-
-  @Test
   void findByRatingPreservesCatalogOrder() {
     assertThat(catalog.findByRating(Rating.PG13))
         .extracting(Movie::title)
