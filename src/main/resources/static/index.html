@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rotten Potatoes</title>
+<link href="https://fonts.googleapis.com/css2?family=Chonburi&family=IBM+Plex+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f3f5f1;--card:#fff;--ink:#1d2320;--mute:#5d6861;--line:#d5dcd4;--top:#23382f;--gold:#f2c14e}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#121a16;--card:#1b2620;--ink:#edf2ec;--mute:#a3afa6;--line:#304038}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Thai",sans-serif}
+header{background:var(--top);color:#fff;padding:32px max(20px,calc((100% - 1080px)/2))}
+h1{font:400 clamp(2rem,6vw,3.4rem)/1.2 Chonburi,serif;margin:0;color:var(--gold)}
+header p{margin:4px 0 0}
+main{max-width:1120px;margin:auto;padding:20px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input,select,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 14px}
+input{flex:1;min-width:200px}
+button{cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#1d2320;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px;width:100%}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#count{color:var(--mute)}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:18px}
+.movie{padding:0;overflow:hidden;text-align:left;display:flex;flex-direction:column}
+.movie:hover{border-color:var(--gold)}
+.poster{aspect-ratio:2/3;display:flex;align-items:flex-end;padding:14px;color:#fff;font:400 1.55rem/1.25 Chonburi,serif;overflow-wrap:anywhere}
+.G{background:#2f6b4f}.PG{background:#2b5d78}.PG-13{background:#8a5a14}.R{background:#8c2f39}.NC-17{background:#4b3263}
+.meta{display:flex;justify-content:space-between;padding:8px 14px;color:var(--mute)}
+dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:24px;width:min(440px,92vw)}
+dialog::backdrop{background:#000a}
+dialog h2{font:400 1.6rem/1.3 Chonburi,serif;margin:0 0 8px}
+</style>
+</head>
+<body>
+<header><h1>Rotten Potatoes</h1><p>ค้นหาหนังที่เหมาะกับคุณและครอบครัว</p></header>
+<main>
+  <div class="bar">
+    <input id="q" type="search" placeholder="ค้นหาชื่อหนัง" aria-label="ค้นหาชื่อหนัง">
+    <select id="sort" aria-label="เรียงลำดับ"><option value="title">ชื่อ A–Z</option><option value="newest">ใหม่สุดก่อน</option></select>
+    <div class="chips" id="chips" role="group" aria-label="กรองตามเรต"></div>
+  </div>
+  <p id="count" aria-live="polite">กำลังโหลด…</p>
+  <div id="grid"></div>
+</main>
+<dialog id="detail">
+  <h2></h2><p class="info"></p><p class="desc"></p>
+  <form method="dialog"><button>ปิด</button></form>
+</dialog>
+<script>
+const $ = s => document.querySelector(s);
+let rating = '', movies = [], latest = 0;
+const el = (tag, cls, text) => Object.assign(document.createElement(tag), {className: cls, textContent: text});
+
+function render() {
+  const q = $('#q').value.trim().toLowerCase();
+  const shown = movies.filter(m => m.title.toLowerCase().includes(q));
+  $('#count').textContent = shown.length ? `พบ ${shown.length} เรื่อง` : 'ไม่พบหนัง ลองเปลี่ยนคำค้นหาหรือเลือกเรตอื่น';
+  $('#grid').replaceChildren(...shown.map(m => {
+    const card = el('button', 'movie', '');
+    const meta = el('span', 'meta', '');
+    meta.append(el('span', '', m.releaseDate.slice(0, 4)), el('b', '', m.rating));
+    card.append(el('span', 'poster ' + m.rating, m.title), meta);
+    card.onclick = () => {
+      $('#detail h2').textContent = m.title;
+      const date = new Date(m.releaseDate).toLocaleDateString('th-TH', {dateStyle: 'long'});
+      $('#detail .info').textContent = `เรต ${m.rating}, เข้าฉาย ${date}`;
+      $('#detail .desc').textContent = m.description;
+      $('#detail').showModal();
+    };
+    return card;
+  }));
+}
+
+async function load() {
+  const id = ++latest;
+  try {
+    const res = await fetch('/api/movies?' + new URLSearchParams({rating, sort: $('#sort').value}));
+    if (!res.ok) throw new Error(res.status);
+    const data = await res.json();
+    if (id !== latest) return;
+    movies = data;
+    render();
+  } catch (e) {
+    if (id !== latest) return;
+    $('#grid').replaceChildren();
+    $('#count').textContent = 'โหลดข้อมูลไม่สำเร็จ ตรวจว่าเซิร์ฟเวอร์ทำงานอยู่ แล้วรีเฟรชหน้านี้';
+  }
+}
+
+['', 'G', 'PG', 'PG-13', 'R', 'NC-17'].forEach(r => {
+  const b = el('button', '', r || 'ทั้งหมด');
+  b.setAttribute('aria-pressed', r === '');
+  b.onclick = () => {
+    rating = r;
+    document.querySelectorAll('#chips button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    load();
+  };
+  $('#chips').append(b);
+});
+$('#q').oninput = render;
+$('#sort').onchange = load;
+load();
+</script>
+</body>
+</html>

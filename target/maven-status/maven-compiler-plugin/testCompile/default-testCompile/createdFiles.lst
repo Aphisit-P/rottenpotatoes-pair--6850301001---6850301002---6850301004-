@@ -1,0 +1,6 @@
+th\ac\cdti\rottenpotatoes\GreetingTest.class
+th\ac\cdti\rottenpotatoes\domain\MovieTest.class
+th\ac\cdti\rottenpotatoes\domain\RatingTest.class
+th\ac\cdti\rottenpotatoes\acceptance\MovieSteps.class
+th\ac\cdti\rottenpotatoes\domain\MovieCatalogTest.class
+th\ac\cdti\rottenpotatoes\acceptance\RunCucumberTest.class

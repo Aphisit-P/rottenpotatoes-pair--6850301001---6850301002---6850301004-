@@ -1,0 +1,8 @@
+th\ac\cdti\rottenpotatoes\domain\Movie.class
+th\ac\cdti\rottenpotatoes\domain\MovieCatalog.class
+th\ac\cdti\rottenpotatoes\domain\Rating.class
+th\ac\cdti\rottenpotatoes\web\MovieController$MovieView.class
+th\ac\cdti\rottenpotatoes\Greeting.class
+th\ac\cdti\rottenpotatoes\RottenPotatoesApplication.class
+th\ac\cdti\rottenpotatoes\web\MovieController.class
+th\ac\cdti\rottenpotatoes\web\SampleMovies.class
